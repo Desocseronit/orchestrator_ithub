@@ -1,0 +1,18 @@
+[Unit]
+Description=Orchestrator Agent
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/orchestrator
+Environment=NODE_ID=CHANGE_ME_NODE_ID
+Environment=AGENT_PORT=9090
+Environment=ADVERTISE_ADDR=CHANGE_ME_ADVERTISE
+Environment=CONTROLLER=http://CHANGE_ME_CONTROLLER:8080
+ExecStart=/usr/bin/node agent/index.js
+Restart=always
+RestartSec=2
+User=orchestrator
+
+[Install]
+WantedBy=multi-user.target

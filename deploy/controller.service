@@ -1,0 +1,19 @@
+[Unit]
+Description=Orchestrator Controller
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/orchestrator
+Environment=CONTROLLER_PORT=8080
+Environment=DESIRED_REPLICAS=2
+Environment=PAYLOAD_BASE=9100
+Environment=TARGET_RPS=5
+Environment=AUTOSCALE=0
+ExecStart=/usr/bin/node controller/index.js
+Restart=always
+RestartSec=2
+User=orchestrator
+
+[Install]
+WantedBy=multi-user.target

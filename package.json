@@ -1,0 +1,11 @@
+{
+  "name": "orchestrator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "controller": "node controller/index.js",
+    "agent": "node agent/index.js",
+    "payload": "node payload/index.js"
+  }
+}
